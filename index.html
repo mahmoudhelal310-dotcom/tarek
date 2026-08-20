@@ -8,9 +8,9 @@
 <link rel="icon" href="favicon.png" type="image/png">
 
 <link rel="manifest" href="data:application/manifest+json,{
-  \"name\": \"صدقة جارية عن روح الأستاذ الششتاوي عبدالعظيم\",
+  \"name\": \"صدقة جارية عن روح الأستاذ أحمد منتصر\",
   \"short_name\": \"صدقة جارية\",
-  \"description\": \"إذاعة القرآن الكريم صدقة جارية عن روح الأستاذ الششتاوي عبدالعظيم\",
+  \"description\": \"إذاعة القرآن الكريم صدقة جارية عن روح الأستاذ أحمد منتصر\",
   \"start_url\": \"/\",
   \"display\": \"standalone\",
   \"background_color\": \"#0f2027\",
@@ -38,8 +38,6 @@ body{
     padding-top:80px;
 }
 
-/* الشريط العلوي */
-
 .top-banner{
     position:fixed;
     top:0;
@@ -56,8 +54,6 @@ body{
     border-bottom-left-radius:10px;
     border-bottom-right-radius:10px;
 }
-
-/* صندوق الإذاعة */
 
 .radio-box{
     max-width:420px;
@@ -90,8 +86,6 @@ p{
     margin-bottom:10px;
 }
 
-/* زر التشغيل */
-
 button{
     width:100%;
     padding:14px;
@@ -107,8 +101,6 @@ button{
 button:active{
     background:#16a085;
 }
-
-/* الأدعية والآيات */
 
 .box{
     margin:8px auto;
@@ -131,8 +123,6 @@ button:active{
     background:#f1f8e9;
     color:#2e7d32;
 }
-
-/* رسالة فيسبوك */
 
 #fbNotice{
     display:none;
@@ -166,8 +156,6 @@ button:active{
     cursor:pointer;
 }
 
-/* المشاركة */
-
 .bottom-note{
     margin:10px auto;
     padding:10px;
@@ -189,14 +177,9 @@ button:active{
 
 <body>
 
-<!-- الشريط العلوي -->
-
 <div class="top-banner">
-🌿 هذا العمل صدقة جارية عن روح الأستاذ الششتاوي عبدالعظيم — نسألكم الدعاء
+🌿 هذا العمل صدقة جارية عن روح الأستاذ أحمد منتصر — نسألكم الدعاء
 </div>
-
-
-<!-- صندوق الإذاعة -->
 
 <div class="radio-box">
 
@@ -222,9 +205,6 @@ button:active{
 
     <audio id="radio" preload="none" playsinline></audio>
 
-
-    <!-- رسالة فيسبوك -->
-
     <div id="fbNotice">
 
         🔊 إذا لم يعمل الصوت داخل فيسبوك
@@ -248,18 +228,9 @@ button:active{
 
 </div>
 
-
-<!-- الدعاء -->
-
 <div id="duaa" class="box"></div>
 
-
-<!-- الآية -->
-
 <div id="ayah" class="box"></div>
-
-
-<!-- المشاركة -->
 
 <div class="bottom-note">
 
@@ -275,10 +246,6 @@ button:active{
 
 
 <script>
-
-/* =========================
-   تشغيل الإذاعة
-========================= */
 
 let playing = false;
 
@@ -337,10 +304,6 @@ function togglePlay(){
 }
 
 
-/* =========================
-   نسخ الرابط
-========================= */
-
 document.getElementById("copyBtn").onclick = () => {
 
     navigator.clipboard.writeText(
@@ -356,10 +319,6 @@ document.getElementById("copyBtn").onclick = () => {
 
 };
 
-
-/* =========================
-   الأدعية
-========================= */
 
 const duaas = [
 
@@ -443,10 +402,6 @@ function changeDuaa(){
 }
 
 
-/* =========================
-   الآيات
-========================= */
-
 const ayat = [
 
 "﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾",
@@ -497,10 +452,6 @@ function changeAyah(){
 }
 
 
-/* =========================
-   زر المشاركة
-========================= */
-
 const shareBtn =
 document.getElementById("shareBtn");
 
@@ -516,7 +467,7 @@ shareBtn.onclick = () => {
         navigator.share({
 
             title:
-            "صدقة جارية عن روح الأستاذ الششتاوي عبدالعظيم",
+            "صدقة جارية عن روح الأستاذ أحمد منتصر",
 
             text:
             "🌿 كل استماعك للقرآن صدقة جارية — شارك الرابط لتشارك الأجر",
@@ -557,16 +508,10 @@ shareBtn.onclick = () => {
 };
 
 
-/* =========================
-   بدء الأدعية والآيات
-========================= */
-
 changeDuaa();
 
 changeAyah();
 
-
-/* تغيير الدعاء كل 12 ثانية */
 
 setInterval(
     changeDuaa,
@@ -574,17 +519,11 @@ setInterval(
 );
 
 
-/* تغيير الآية كل 10 ثوانٍ */
-
 setInterval(
     changeAyah,
     10000
 );
 
-
-/* =========================
-   Service Worker
-========================= */
 
 if("serviceWorker" in navigator){
 
@@ -610,4 +549,4 @@ if("serviceWorker" in navigator){
 </script>
 
 </body>
-</html>
+</
