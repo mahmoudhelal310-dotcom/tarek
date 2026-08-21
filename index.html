@@ -177,9 +177,14 @@ button:active{
 
 <body>
 
+<!-- الشريط العلوي -->
+
 <div class="top-banner">
 🌿 هذا العمل صدقة جارية عن روح الأستاذ أحمد منتصر — نسألكم الدعاء
 </div>
+
+
+<!-- صندوق الإذاعة -->
 
 <div class="radio-box">
 
@@ -205,6 +210,9 @@ button:active{
 
     <audio id="radio" preload="none" playsinline></audio>
 
+
+    <!-- رسالة فيسبوك -->
+
     <div id="fbNotice">
 
         🔊 إذا لم يعمل الصوت داخل فيسبوك
@@ -213,10 +221,10 @@ button:active{
 
         <a
         id="fbLink"
-        href="https://mahmoudhelal310-dotcom.github.io/quran-radio/"
+        href="https://mahmoudhelal310-dotcom.github.io/rwan/"
         target="_blank">
 
-        https://mahmoudhelal310-dotcom.github.io/quran-radio/
+        https://mahmoudhelal310-dotcom.github.io/rwan/
 
         </a>
 
@@ -228,9 +236,18 @@ button:active{
 
 </div>
 
+
+<!-- الدعاء -->
+
 <div id="duaa" class="box"></div>
 
+
+<!-- الآية -->
+
 <div id="ayah" class="box"></div>
+
+
+<!-- المشاركة -->
 
 <div class="bottom-note">
 
@@ -246,6 +263,10 @@ button:active{
 
 
 <script>
+
+/* =========================
+   تشغيل الإذاعة
+========================= */
 
 let playing = false;
 
@@ -304,6 +325,10 @@ function togglePlay(){
 }
 
 
+/* =========================
+   نسخ الرابط
+========================= */
+
 document.getElementById("copyBtn").onclick = () => {
 
     navigator.clipboard.writeText(
@@ -319,6 +344,10 @@ document.getElementById("copyBtn").onclick = () => {
 
 };
 
+
+/* =========================
+   الأدعية
+========================= */
 
 const duaas = [
 
@@ -402,6 +431,10 @@ function changeDuaa(){
 }
 
 
+/* =========================
+   الآيات
+========================= */
+
 const ayat = [
 
 "﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾",
@@ -452,12 +485,16 @@ function changeAyah(){
 }
 
 
+/* =========================
+   زر المشاركة
+========================= */
+
 const shareBtn =
 document.getElementById("shareBtn");
 
 
 const shareLink =
-"https://mahmoudhelal310-dotcom.github.io/quran-radio/";
+"https://mahmoudhelal310-dotcom.github.io/rwan/";
 
 
 shareBtn.onclick = () => {
@@ -508,10 +545,16 @@ shareBtn.onclick = () => {
 };
 
 
+/* =========================
+   بدء الأدعية والآيات
+========================= */
+
 changeDuaa();
 
 changeAyah();
 
+
+/* تغيير الدعاء كل 12 ثانية */
 
 setInterval(
     changeDuaa,
@@ -519,11 +562,17 @@ setInterval(
 );
 
 
+/* تغيير الآية كل 10 ثوانٍ */
+
 setInterval(
     changeAyah,
     10000
 );
 
+
+/* =========================
+   Service Worker
+========================= */
 
 if("serviceWorker" in navigator){
 
@@ -549,4 +598,4 @@ if("serviceWorker" in navigator){
 </script>
 
 </body>
-</
+</html>
